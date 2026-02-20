@@ -1,0 +1,32 @@
+<h1>World Bank Countries</h1>
+
+<img src="https://innovsandbox.space/map-image.svg" alt="map image">
+<hr>
+
+<p *ngIf="loading">Loading countries...</p>
+<p *ngIf="error">{{ error }}</p>
+
+<table *ngIf="!loading && !error" border="1" cellpadding="8">
+  <thead>
+  <tr>
+    <th>Country Name</th>
+    <th>Capital</th>
+    <th>Region</th>
+    <th>Income Level</th>
+    <th>Country Code (Extra)</th>
+    <th>Latitude (Extra)</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr *ngFor="let c of countries">
+    <td>{{ c.name }}</td>
+    <td>{{ c.capitalCity || 'N/A' }}</td>
+    <td>{{ c.region.value || 'N/A' }}</td>
+    <td>{{ c.incomeLevel.value || 'N/A' }}</td>
+    <td>{{ c.id }}</td>
+    <td>{{ c.latitude || 'N/A' }}</td>
+  </tr>
+  </tbody>
+</table>
+
