@@ -1,0 +1,74 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.left, .right {
+  padding: 12px;
+}
+
+.map-frame {
+  border: 1px solid #ccc;
+  padding: 8px;
+  overflow: auto;
+  height: auto;
+}
+
+.map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.map-frame svg path,
+.map-frame svg polygon,
+.map-frame svg g {
+  cursor: pointer;
+}
+
+.map-frame svg .hovered {
+  fill: #ffcc00;
+  stroke: #111;
+  stroke-width: 2;
+  fill-opacity: 0.85;
+}
+
+.map-frame svg .selected {
+  fill: #ffcc00;
+  stroke: #000;
+  stroke-width: 3;
+  fill-opacity: 0.75;
+}
+
+.panel {
+  border: 1px solid #ccc;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+}
+
+h2, h1, h3, p {
+  text-align: center;
+}
+
+.panel-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}

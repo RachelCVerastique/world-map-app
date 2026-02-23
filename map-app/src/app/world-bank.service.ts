@@ -11,21 +11,18 @@ export interface Country {
   latitude: string;
 }
 
-type CountriesResponse = [
-  {page: number; pages: number; per_page: string; total: number},
-  Country[]
-];
-
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class WorldBankService {
-  private url = 'https://api.worldbank.org/v2/country?format=json&per_page=300';
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   getCountries(): Observable<Country[]> {
-    return this.http.get<CountriesResponse>(this.url).pipe(
-      map(res => res[1] ?? [])
-    );
+    const url = 'https://api.worldbank.org/v2/country?format=json&per_page=300';
+    return this.http.get<any>(url).pipe(map(res => res[1] || []));
+  }
+
+  getCountryByCode(code: string): Observable<Country | null> {
+    const clean = code.trim().toUpperCase();
+    const url = `https://api.worldbank.org/v2/country/${clean}?format=json`;
+    return this.http.get<any>(url).pipe(map(res => res[1]?.[0] || null));
   }
 }

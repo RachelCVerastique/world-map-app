@@ -1,32 +1,31 @@
 <h1>World Bank Countries</h1>
 
-<img src="https://innovsandbox.space/map-image.svg" alt="map image">
-<hr>
+<div class="page">
+  <section class="left">
+    <h2>Map</h2>
+    <div class="map-frame panel" (click)="onMapClick($event)" (mousemove)="onMapHover($event)" (mouseleave)="onMapLeave()">
+      <div [innerHTML]="svgContent"></div>
+    </div>
 
-<p *ngIf="loading">Loading countries...</p>
-<p *ngIf="error">{{ error }}</p>
+    <p *ngIf="hoverTarget">Hovering over: {{ hoverTarget }}</p>
+    <p *ngIf="selectedTarget">Country: {{ selectedTarget }}</p>
+  </section>
 
-<table *ngIf="!loading && !error" border="1" cellpadding="8">
-  <thead>
-  <tr>
-    <th>Country Name</th>
-    <th>Capital</th>
-    <th>Region</th>
-    <th>Income Level</th>
-    <th>Country Code (Extra)</th>
-    <th>Latitude (Extra)</th>
-  </tr>
-  </thead>
+  <section class="right">
+    <h2>Country Information</h2>
 
-  <tbody>
-  <tr *ngFor="let c of countries">
-    <td>{{ c.name }}</td>
-    <td>{{ c.capitalCity || 'N/A' }}</td>
-    <td>{{ c.region.value || 'N/A' }}</td>
-    <td>{{ c.incomeLevel.value || 'N/A' }}</td>
-    <td>{{ c.id }}</td>
-    <td>{{ c.latitude || 'N/A' }}</td>
-  </tr>
-  </tbody>
-</table>
+    <p *ngIf="loading">Loading countries...</p>
+    <p *ngIf="error">{{ error }}</p>
 
+    <div class="card panel panel-info">
+      <h3>Selected Country</h3>
+      <p><strong>Name:</strong> {{ selectedCountryDetails?.name || '—' }}</p>
+      <p><strong>Capital:</strong> {{ selectedCountryDetails?.capitalCity || '—' }}</p>
+      <p><strong>Region:</strong> {{ selectedCountryDetails?.region?.value || '—' }}</p>
+      <p><strong>Income Level:</strong> {{ selectedCountryDetails?.incomeLevel?.value || '—' }}</p>
+      <p><strong>Country Code:</strong> {{ selectedCountryDetails?.id || '—' }}</p>
+      <p><strong>Latitude:</strong> {{ selectedCountryDetails?.latitude || '—' }}</p>
+    </div>
+
+  </section>
+</div>
